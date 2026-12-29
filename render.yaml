@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: video-downloader-bot
+    runtime: docker
+    plan: free
+    region: frankfurt
+    autoDeploy: true
+    dockerCommand: /bin/sh /app/start.sh
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: MAX_FILE_MB
+        value: "48"
+      - key: MAX_DURATION_SECONDS
+        value: "3600"
+      - key: MAX_CONCURRENT
+        value: "2"
+      - key: UPDATE_YTDLP
+        value: "1"
